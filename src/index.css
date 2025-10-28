@@ -1,0 +1,1248 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Ukryj scrollbar dla kategorii */
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* Internet Explorer 10+ */
+  scrollbar-width: none;  /* Firefox */
+}
+.scrollbar-hide::-webkit-scrollbar { 
+  display: none;  /* Safari and Chrome */
+}
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-4 {
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Truncate utility */
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Główne tło aplikacji - jak w TopView */
+html, body, #root {
+  background: linear-gradient(135deg, #030712 0%, #1e293b 25%, #334155 50%, #1e293b 75%, #030712 100%);
+  background-attachment: fixed;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Napraw scrollowanie */
+body {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+#root {
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Zapewnij że główna zawartość może scrollować */
+main, .main-content {
+  overflow-y: auto;
+  overflow-x: hidden;
+  position: relative;
+  z-index: 10;
+}
+
+/* Usuń białe tło podczas przewijania */
+
+/* Stylizacja scrollbara dla WebKit (Chrome, Safari) - zielone akcenty */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.6);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.8);
+}
+
+/* Stylizacja scrollbara dla Business Preview - niebieski gradient */
+.business-preview-scroll::-webkit-scrollbar,
+.business-layout ::-webkit-scrollbar {
+  width: 8px;
+}
+
+.business-preview-scroll::-webkit-scrollbar-track,
+.business-layout ::-webkit-scrollbar-track {
+  background: rgba(59, 130, 246, 0.1);
+}
+
+.business-preview-scroll::-webkit-scrollbar-thumb,
+.business-layout ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.7), rgba(99, 102, 241, 0.7));
+  border-radius: 4px;
+}
+
+.business-preview-scroll::-webkit-scrollbar-thumb:hover,
+.business-layout ::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, rgba(59, 130, 246, 0.9), rgba(99, 102, 241, 0.9));
+}
+
+/* Domyślny scrollbar dla Firefox w business layout */
+.business-layout {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(59, 130, 246, 0.7) rgba(59, 130, 246, 0.1);
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem
+  }
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Polymarket-style gradients and layout - jak w TopView */
+body {
+  overflow-x: hidden;
+  background: linear-gradient(135deg, 
+    #030712 0%, 
+    #1e293b 25%, 
+    #334155 50%, 
+    #1e293b 75%, 
+    #030712 100%);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  background: linear-gradient(135deg, 
+    #030712 0%, 
+    #1e293b 25%, 
+    #334155 50%, 
+    #1e293b 75%, 
+    #030712 100%);
+  min-height: 100vh;
+}
+
+/* Elegant glassmorphism navigation */
+.nav-sticky {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(20px);
+  background: linear-gradient(135deg, 
+    rgba(26, 31, 46, 0.95) 0%, 
+    rgba(45, 55, 72, 0.92) 50%, 
+    rgba(26, 31, 46, 0.95) 100%);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+/* Enhanced dropdown animations */
+.dropdown-menu {
+  transform: translateY(-10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(20px);
+}
+
+.group:hover .dropdown-menu {
+  transform: translateY(0);
+}
+
+/* Navigation hover effects with gradient */
+.nav-item {
+  position: relative;
+}
+
+.nav-item::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-50%);
+}
+
+.nav-item:hover::after {
+  width: 100%;
+}
+
+/* Modern Swiper Styling with Polymarket aesthetics */
+.swiper {
+  padding: 0 20px !important;
+  margin: 0 !important;
+  border-radius: 24px;
+  overflow: visible;
+}
+
+.swiper-wrapper {
+  padding: 20px 0 !important;
+}
+
+/* Enhanced Navigation Buttons */
+.swiper-button-prev,
+.swiper-button-next {
+  display: none !important; /* Ukryj strzałki nawigacyjne */
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  border-color: #3b82f6 !important;
+  color: #ffffff !important;
+  transform: scale(1.1);
+  box-shadow: 0 12px 40px rgba(59, 130, 246, 0.4);
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 18px !important;
+  font-weight: bold;
+}
+
+/* Enhanced Pagination - zmniejszone */
+.swiper-pagination {
+  bottom: -8px !important;
+}
+
+.swiper-pagination-bullet {
+  background: #475569 !important;
+  opacity: 1 !important;
+  width: 8px !important;
+  height: 8px !important;
+  margin: 0 4px !important;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+  border-radius: 50% !important;
+}
+
+.swiper-pagination-bullet-active {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6) !important;
+  transform: scale(1.1);
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5);
+}
+
+.swiper-slide {
+  width: auto !important;
+  max-width: 400px !important;
+}
+
+.swiper-slide > div {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* Responsive slide widths */
+@media (min-width: 640px) {
+  .swiper-slide {
+    max-width: 380px !important;
+  }
+  .swiper-slide > div {
+    max-width: 380px;
+  }
+}
+
+@media (min-width: 768px) {
+  .swiper-slide {
+    max-width: 360px !important;
+  }
+  .swiper-slide > div {
+    max-width: 360px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .swiper-slide {
+    max-width: 340px !important;
+  }
+  .swiper-slide > div {
+    max-width: 340px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .swiper-slide {
+    max-width: 320px !important;
+  }
+  .swiper-slide > div {
+    max-width: 320px;
+  }
+}
+
+/* Navigation button positioning */
+.swiper-button-prev,
+.swiper-button-next {
+  position: absolute !important;
+  z-index: 10;
+}
+
+/* Ensure proper spacing around navigation buttons */
+.swiper-container {
+  position: relative;
+  padding: 0 60px;
+}
+
+/* Usunięte style .poll-card - teraz używane są style z App.tsx */
+
+/* Additional spacing for better layout */
+.swiper-wrapper {
+  padding-left: 24px !important;
+  padding-right: 24px !important;
+}
+
+/* Enhanced Swiper pagination */
+.swiper-pagination-bullet {
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #3b82f6;
+  opacity: 0.4;
+  transition: all 0.3s ease;
+  margin: 0 6px !important;
+}
+
+.swiper-pagination-bullet-active {
+  opacity: 1;
+  transform: scale(1.2);
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  box-shadow: 0 0 10px rgba(59, 130, 246, 0.6);
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+  .poll-card {
+    min-height: 224px;
+    aspect-ratio: 1.2 / 1;
+  }
+  
+  .poll-card .card-header {
+    padding: 16px 19px 13px;
+  }
+  
+  .poll-card .card-content {
+    padding: 19px;
+  }
+  
+  .poll-card .card-footer {
+    padding: 13px 19px;
+  }
+  
+  .poll-card h3 {
+    font-size: 1rem;
+  }
+  
+  .section-header {
+    padding: 16px 19px;
+    margin-bottom: 26px;
+  }
+  
+  .section-title {
+    font-size: 1.5rem;
+  }
+  
+  /* Mobile-specific improvements */
+  .categories-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+  }
+  
+  /* Touch-friendly buttons */
+  button, .clickable {
+    min-height: 35px;
+    min-width: 35px;
+  }
+  
+  /* Better spacing for mobile */
+  .mobile-padding {
+    padding-left: 0.8rem;
+    padding-right: 0.8rem;
+  }
+  
+  /* Improved mobile navigation */
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: rgba(17, 24, 39, 0.95);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(75, 85, 99, 0.3);
+  }
+}
+
+@media (max-width: 640px) {
+  .poll-card {
+    min-height: 208px;
+    aspect-ratio: 1.1 / 1;
+  }
+  
+  .poll-card .card-header {
+    padding: 13px 16px 10px;
+  }
+  
+  .poll-card .card-content {
+    padding: 16px;
+  }
+  
+  .poll-card .card-footer {
+    padding: 10px 16px;
+  }
+  
+  .section-header {
+    padding: 13px 16px;
+    margin-bottom: 19px;
+  }
+  
+  .section-title {
+    font-size: 1.2rem;
+  }
+  
+  /* Extra small screens */
+  .mobile-padding {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+  
+  /* Compact mobile layout */
+  .mobile-compact {
+    gap: 0.4rem;
+  }
+  
+  /* Mobile-friendly text sizes */
+  .mobile-text-sm {
+    font-size: 0.875rem;
+  }
+  
+  .mobile-text-xs {
+    font-size: 0.75rem;
+  }
+}
+
+/* Enhanced section headers */
+.section-header {
+  background: linear-gradient(135deg, 
+    rgba(59, 130, 246, 0.08) 0%, 
+    rgba(139, 92, 246, 0.08) 100%);
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 19px;
+  padding: 22px 26px;
+  margin-bottom: 32px;
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 6px 26px rgba(59, 130, 246, 0.08),
+    0 3px 13px rgba(139, 92, 246, 0.06);
+}
+
+.section-title {
+  background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 800;
+  font-size: 1.8rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  margin-bottom: 0.4rem;
+}
+
+/* Enhanced modal styling - usunięte stare style */
+
+/* Enhanced progress bars */
+.progress-bar {
+  background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+  border: 1px solid rgba(0, 212, 170, 0.3);
+  border-radius: 9999px;
+  overflow: hidden;
+  box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.4);
+}
+
+.progress-fill-yes {
+  background: linear-gradient(135deg, #00d4aa, #00b894);
+  box-shadow: 0 0 15px rgba(0, 212, 170, 0.5);
+}
+
+.progress-fill-no {
+  background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+  box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+}
+
+html, body {
+  height: 100%;
+  min-height: 100vh;
+  background-color: #030712;
+}
+
+body {
+  background-color: #030712;
+  color: #ffffff;
+  margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 100vh;
+  background-color: #030712;
+}
+
+/* Style dla ekranów Retina - rozwiązanie problemu z czarnym paskiem */
+.retina-fix {
+  min-height: 100vh;
+  height: 100vh;
+  background-color: #030712;
+}
+
+.main-layout {
+  min-height: 100vh;
+  height: 100vh;
+  background-color: #030712;
+}
+
+/* Enhanced focus states for accessibility */
+.poll-card button:focus,
+.section-header:focus,
+.modal-content:focus {
+  outline: 2px solid #00d4aa;
+  outline-offset: 2px;
+}
+
+/* Discord-inspired smooth transitions for all interactive elements */
+* {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Discord-style hover effects */
+.discord-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.discord-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Discord-style button animations */
+.discord-button {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.discord-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.discord-button:hover::before {
+  left: 100%;
+}
+
+.discord-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.discord-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Animacja dla modalnego okienka z pytaniami */
+@keyframes modalSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Style dla modalnego okna */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(8px);
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8rem;
+}
+
+.modal-content {
+  background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  border: 1px solid rgba(75, 85, 99, 0.5);
+  border-radius: 0.8rem;
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.8);
+  max-width: 36rem;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  animation: modalSlideIn 0.3s ease-out;
+  backdrop-filter: blur(20px);
+}
+
+/* Responsywność dla mobile */
+@media (max-width: 640px) {
+  .modal-overlay {
+    padding: 0.4rem;
+  }
+  
+  .modal-content {
+    max-width: 95vw;
+    max-height: 95vh;
+    border-radius: 0.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 90vw;
+  }
+}
+
+@media (max-width: 1024px) {
+  .modal-content {
+    max-width: 80vw;
+  }
+}
+
+/* Specyficzne style dla menu kategorii */
+.category-button {
+  position: relative;
+  z-index: 1;
+}
+
+.category-button:hover {
+  z-index: 5;
+}
+
+.category-button.selected {
+  z-index: 10;
+}
+
+/* Zapewnienie, że wybrana kategoria ma najwyższy z-index */
+.category-button[data-selected="true"] {
+  z-index: 10 !important;
+}
+
+/* Style dla ukrycia scrollbara w pasku kategorii */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none !important;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none !important;
+  scrollbar-width: none !important;
+}
+
+/* Dodatkowe style dla scrollowania kategorii */
+.scrollbar-hide {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Style dla scrollowania kategorii */
+.categories-scroll {
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+.categories-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.categories-scroll {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Style dla Tailwind CSS scrollbar classes - zielone akcenty */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-track-gray-700::-webkit-scrollbar-track {
+  background: #374151;
+}
+
+.scrollbar-thumb-green-600::-webkit-scrollbar-thumb {
+  background: #059669;
+  border-radius: 4px;
+}
+
+.scrollbar-thumb-green-500::-webkit-scrollbar-thumb:hover {
+  background: #10b981;
+}
+
+.scrollbar-track-gray-800\/50::-webkit-scrollbar-track {
+  background: rgba(16, 185, 129, 0.2);
+}
+
+.scrollbar-thumb-emerald-500\/50::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.6);
+}
+
+.scrollbar-thumb-emerald-400\/70::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.8);
+}
+
+/* Dodatkowe style dla scrollowania */
+.overflow-y-auto {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.overflow-x-auto {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Upewnienie się, że scrollowanie działa na wszystkich elementach */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(16, 185, 129, 0.6) rgba(16, 185, 129, 0.2);
+}
+
+/* Style dla inputów w formularzu - upewnienie się, że tekst jest biały */
+input[type="text"],
+input[type="date"],
+textarea,
+select {
+  color: white !important;
+}
+
+/* Style dla placeholderów */
+input::placeholder,
+textarea::placeholder {
+  color: #9ca3af !important;
+}
+
+/* Style dla opcji w select */
+select option {
+  background-color: #1f2937;
+  color: white;
+}
+
+/* Style dla wyszukiwarki i filtrów */
+.search-input,
+.filter-input,
+.filter-select {
+  background-color: rgba(31, 41, 55, 0.8) !important;
+  border-color: rgba(75, 85, 99, 0.5) !important;
+  color: white !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.search-input:focus,
+.filter-input:focus,
+.filter-select:focus {
+  background-color: rgba(31, 41, 55, 0.9) !important;
+  border-color: rgba(16, 185, 129, 0.7) !important;
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.3) !important;
+}
+
+.search-input:hover,
+.filter-input:hover,
+.filter-select:hover {
+  background-color: rgba(55, 65, 81, 0.8) !important;
+  border-color: rgba(107, 114, 128, 0.6) !important;
+}
+
+/* Style dla przycisków w wyszukiwarce */
+.search-button,
+.filter-button {
+  background-color: rgba(31, 41, 55, 0.8) !important;
+  border-color: rgba(75, 85, 99, 0.5) !important;
+  color: #d1d5db !important;
+  border-radius: 12px !important;
+  transition: all 0.2s ease !important;
+}
+
+.search-button:hover,
+.filter-button:hover {
+  background-color: rgba(55, 65, 81, 0.8) !important;
+  border-color: rgba(107, 114, 128, 0.6) !important;
+  color: white !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
+}
+
+/* Style dla aktywnych filtrów */
+.filter-button.active {
+  background-color: rgba(55, 65, 81, 0.9) !important;
+  border-color: rgba(75, 85, 99, 0.7) !important;
+  color: white !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Touch-friendly interactions */
+.touch-manipulation {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Improved mobile scrolling */
+@media (max-width: 768px) {
+  .categories-scroll {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  
+  .categories-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  
+  /* Better touch targets */
+  .category-button {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 8px 12px;
+  }
+  
+  /* Mobile-optimized grid */
+  .mobile-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  /* Mobile sidebar improvements */
+  .mobile-sidebar {
+    width: 100vw;
+    max-width: 320px;
+  }
+  
+  /* Mobile header improvements */
+  .mobile-header {
+    height: 60px;
+    padding: 0 1rem;
+  }
+  
+  /* Mobile search improvements */
+  .mobile-search {
+    padding: 1rem;
+    margin-top: 60px;
+  }
+}
+
+/* Landscape mobile orientation */
+@media (max-width: 768px) and (orientation: landscape) {
+  .mobile-header {
+    height: 50px;
+  }
+  
+  .mobile-search {
+    margin-top: 50px;
+  }
+  
+  .poll-card {
+    min-height: 160px;
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .retina-fix {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Dark mode improvements for mobile */
+@media (max-width: 768px) {
+  .dark-mode-mobile {
+    background-color: #000000;
+    color: #ffffff;
+  }
+  
+  .dark-mode-mobile input,
+  .dark-mode-mobile textarea,
+  .dark-mode-mobile select {
+    background-color: rgba(31, 41, 55, 0.9);
+    color: #ffffff;
+    border-color: rgba(75, 85, 99, 0.5);
+  }
+}
+
+/* Mobile performance optimizations */
+@media (max-width: 768px) {
+  .mobile-optimized {
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+  
+  /* Reduce animations on mobile for better performance */
+  .mobile-reduced-animations * {
+    transition-duration: 0.15s !important;
+    animation-duration: 0.3s !important;
+  }
+  
+  /* Mobile-specific improvements for poll cards */
+  .poll-card-mobile {
+    padding: 0.75rem !important;
+    margin: 0.5rem !important;
+    border-radius: 0.75rem !important;
+  }
+  
+  /* Mobile text improvements */
+  .mobile-text-responsive {
+    font-size: 0.875rem !important;
+    line-height: 1.4 !important;
+  }
+  
+  /* Mobile button improvements */
+  .mobile-button-responsive {
+    padding: 0.5rem 0.75rem !important;
+    font-size: 0.75rem !important;
+    min-height: 2.5rem !important;
+  }
+  
+  /* Mobile spacing improvements */
+  .mobile-spacing-responsive {
+    margin: 0.5rem !important;
+    padding: 0.5rem !important;
+  }
+}
+
+/* Additional mobile improvements */
+@media (max-width: 480px) {
+  /* Extra small screens */
+  .poll-card {
+    margin: 0.4rem;
+    border-radius: 0.6rem;
+  }
+  
+  .section-header {
+    margin: 0.8rem 0.4rem 1.2rem;
+    padding: 0.8rem;
+    border-radius: 0.8rem;
+  }
+  
+  .section-title {
+    font-size: 1rem;
+  }
+  
+  /* Compact mobile layout */
+  .mobile-compact-grid {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+    padding: 0 0.4rem;
+  }
+  
+  /* Mobile-friendly buttons */
+  .mobile-button {
+    padding: 0.6rem 0.8rem;
+    font-size: 0.7rem;
+    border-radius: 0.6rem;
+  }
+  
+  /* Mobile search improvements */
+  .mobile-search-input {
+    font-size: 16px;
+    padding: 0.7rem 0.8rem;
+    border-radius: 0.6rem;
+  }
+  
+  /* Mobile category improvements */
+  .mobile-category {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.6rem;
+    border-radius: 0.8rem;
+  }
+  
+  /* Extra small screen improvements */
+  .extra-small-text {
+    font-size: 0.75rem !important;
+    line-height: 1.3 !important;
+  }
+  
+  .extra-small-button {
+    padding: 0.4rem 0.6rem !important;
+    font-size: 0.7rem !important;
+    min-height: 2rem !important;
+  }
+  
+  .extra-small-spacing {
+    margin: 0.3rem !important;
+    padding: 0.3rem !important;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (hover: none) and (pointer: coarse) {
+  /* Remove hover effects on touch devices */
+  .poll-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  
+  .category-button:hover {
+    background-color: inherit;
+    transform: none;
+  }
+  
+  /* Add active states for touch */
+  .poll-card:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+  
+  .category-button:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+  }
+  
+  /* Better touch feedback */
+  button:active,
+  .clickable:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* Landscape mobile optimizations */
+@media (max-width: 768px) and (orientation: landscape) {
+  .mobile-header {
+    height: 36px;
+  }
+  
+  .mobile-search {
+    margin-top: 36px;
+  }
+  
+  .poll-card {
+    min-height: 144px;
+  }
+  
+  .section-header {
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 1rem;
+  }
+  
+  .section-title {
+    font-size: 0.9rem;
+  }
+}
+
+/* High DPI mobile displays */
+@media (-webkit-min-device-pixel-ratio: 2) and (max-width: 768px) {
+  .mobile-retina {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Crisp borders on high DPI */
+  .mobile-retina-border {
+    border-width: 0.5px;
+  }
+}
+
+/* Mobile accessibility improvements */
+@media (max-width: 768px) {
+  /* Better focus indicators */
+  .mobile-focus:focus {
+    outline: 2px solid #10b981;
+    outline-offset: 2px;
+  }
+  
+  /* Improved contrast for mobile */
+  .mobile-contrast {
+    color: #ffffff;
+    background-color: rgba(0, 0, 0, 0.9);
+  }
+  
+  /* Mobile-friendly spacing */
+  .mobile-spacing {
+    margin: 0.6rem;
+    padding: 0.6rem;
+  }
+}
+
+/* Mobile gesture improvements */
+@media (max-width: 768px) {
+  /* Better swipe gestures */
+  .swipeable {
+    touch-action: pan-y pinch-zoom;
+  }
+  
+  /* Improved scroll behavior */
+  .mobile-scroll {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+  }
+  
+  /* Prevent pull-to-refresh on mobile */
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Category slider improvements */
+.category-slider-button {
+  /* Usunięto wszystkie animacje i transformacje */
+}
+
+/* Smooth scrolling for category slider */
+.category-slider-container {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Category slider scroll indicators */
+.category-scroll-indicator {
+  opacity: 0.7;
+  transition: opacity 0.2s ease;
+}
+
+.category-scroll-indicator:hover {
+  opacity: 1;
+}
+
+.category-scroll-indicator:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Nadpisanie ograniczeń modal-content dla szerszych popupów */
+.modal-content {
+  max-width: 95vw !important;
+  width: 95vw !important;
+  max-height: 95vh !important;
+  height: 95vh !important;
+}
+
+@media (max-width: 640px) {
+  .modal-content {
+    max-width: 98vw !important;
+    width: 98vw !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .modal-content {
+    max-width: 98vw !important;
+    width: 98vw !important;
+  }
+}
+
+@media (max-width: 1024px) {
+  .modal-content {
+    max-width: 98vw !important;
+    width: 98vw !important;
+  }
+}
+
+/* Animacja pasków postępu */
+@keyframes progressExpand {
+  from {
+    width: 0%;
+  }
+  to {
+    width: var(--progress-width);
+  }
+}
+
+.animate-progress {
+  animation: progressExpand 0.8s ease-out forwards;
+  --progress-width: 0%;
+}
+
+
