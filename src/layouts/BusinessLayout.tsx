@@ -18,7 +18,7 @@ export default function BusinessLayout() {
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4">
               <button
-                onClick={() => navigate('/')}
+                onClick={() => navigate('/', { replace: true })}
                 className="flex items-center space-x-2 text-white hover:text-gray-300 transition-colors"
               >
                 <div className="w-6 h-6 bg-gradient-to-br from-emerald-500/20 via-emerald-600/15 to-green-500/20 rounded-lg flex items-center justify-center shadow-xl ring-2 ring-white/10 backdrop-blur-sm overflow-hidden flex-shrink-0">
